@@ -1,0 +1,1 @@
+LaTeX project generated from Paper.docx using the two-column ACM conference-style layout. Open main.tex in TeXstudio. Select PDFLaTeX and compile. The acmart class may need to be installed by MiKTeX. Check figure captions and add complete references [1]-[11] before submission.

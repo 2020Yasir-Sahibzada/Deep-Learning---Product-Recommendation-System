@@ -1,0 +1,65 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+Reallocating 'name_of_file' (item size: 1) to 9 items.
+The style file: IEEEtran.bst
+Reallocating 'name_of_file' (item size: 1) to 4 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'wiz_functions' (item size: 4) to 6000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Database file #1: ref.bib
+-- IEEEtran.bst version 1.14 (2015/08/26) by Michael Shell.
+-- http://www.michaelshell.org/tex/ieeetran/bibtex/
+-- See the "IEEEtran_bst_HOWTO.pdf" manual for usage information.
+Warning--empty journal in GidiVido
+Warning--empty journal in geeksforgeeks
+Warning--empty journal in redisTwoTower
+Too many commas in name 1 of "Yantao Yu, Weipeng Wang, Zhoutian Feng, Daiyue Xue" for entry Yantao2022ann
+while executing---line 2403 of file IEEEtran.bst
+Warning--empty booktitle in Yantao2022ann
+
+Done.
+You've used 10 entries,
+            4087 wiz_defined-function locations,
+            876 strings with 9241 characters,
+and the built_in function-call counts, 4262 in all, are:
+= -- 313
+> -- 69
+< -- 9
++ -- 36
+- -- 15
+* -- 167
+:= -- 767
+add.period$ -- 21
+call.type$ -- 10
+change.case$ -- 12
+chr.to.int$ -- 24
+cite$ -- 14
+duplicate$ -- 337
+empty$ -- 406
+format.name$ -- 16
+if$ -- 933
+int.to.chr$ -- 0
+int.to.str$ -- 10
+missing$ -- 72
+newline$ -- 67
+num.names$ -- 10
+pop$ -- 217
+preamble$ -- 1
+purify$ -- 0
+quote$ -- 2
+skip$ -- 319
+stack$ -- 0
+substring$ -- 66
+swap$ -- 189
+text.length$ -- 1
+text.prefix$ -- 0
+top$ -- 5
+type$ -- 10
+warning$ -- 4
+while$ -- 14
+width$ -- 12
+write$ -- 114
+(There was 1 error message)
