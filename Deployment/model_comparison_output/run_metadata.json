@@ -1,0 +1,25 @@
+{
+  "task": "previous liked product and user predict next liked product",
+  "data_path": "D:\\Deep Learning Project\\product_recommendation_dataset.csv",
+  "device": "cpu",
+  "seed": 42,
+  "row_split_train_validation_test": [
+    70000,
+    15000,
+    15000
+  ],
+  "fit_rows_after_cold_start_holdout": 56963,
+  "pair_counts_train_validation_test": [
+    22054,
+    5043,
+    5085
+  ],
+  "catalog_size": 1000,
+  "known_product_count": 900,
+  "dense_item_feature_count": 84,
+  "cold_user_count": 200,
+  "cold_product_count": 100,
+  "validation_selection_metric": "NDCG@3",
+  "test_candidate_pool": "full catalog with selected product excluded",
+  "ncf_training": "sampled softmax with 32 uniform negatives"
+}

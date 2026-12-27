@@ -1,0 +1,25 @@
+RECOMMENDER MODEL COMMANDS
+==========================
+
+1. Check all saved model files under individual_model_outputs
+
+python .\verify.py
+
+2. Print Top-3 recommendations using each saved notebook model
+
+python .\test.py --model context_aware_two_tower --source notebook --user-id 1 --product-id 10 --top-k 3
+python .\test.py --model matrix_factorization --source notebook --user-id 1 --product-id 10 --top-k 3
+python .\test.py --model neural_collaborative_filtering --source notebook --user-id 1 --product-id 10 --top-k 3
+python .\test.py --model content_only_item_to_item --source notebook --user-id 1 --product-id 10 --top-k 3
+
+3. Optional: train the four-model comparison
+
+python .\model_comparison.py
+
+After training completes, print a recommendation from the comparison checkpoint:
+
+python .\test.py --model context_aware_two_tower --source comparison --user-id 1 --product-id 10 --top-k 3
+
+Optional: save command output in the project folder
+
+Product IDs in the saved catalog range from 0 to 999.

@@ -1,7 +1,6 @@
 \documentclass[sigconf,nonacm]{acmart}
 
 \settopmatter{printacmref=false, printccs=false, authorsperrow=3}
-
 \renewcommand\footnotetextcopyrightpermission[1]{}
 
 \usepackage{booktabs}
@@ -9,33 +8,108 @@
 \usepackage{enumitem}
 \usepackage{float}
 \usepackage{graphicx}
-\usepackage{float}
 \usepackage{caption}
 \captionsetup[figure]{font=footnotesize}
-\setcopyright{none}
 
+\setcopyright{none}
 \acmConference[Research Paper]{Research Paper}{2026}{}
 \acmYear{2026}
 
-\title{Context-Aware Hybrid Neural Collaborative Filtering Using Two-Tower Deep Learning Architecture for Product Recommendation}
+\newcommand{\ProjectTitle}{%
+	Context-Aware Neural Collaborative Filtering Using Two-Tower
+	Deep Learning Architecture for Product Recommendation%
+}
+\newcommand{\StudentName}{Mohammad Yasir Sahibzada}
+\newcommand{\SupervisorName}{Dr. Abdulmalik Mohammed}
 
-\author{Mohammad Yasir Sahibzada}
-
-\affiliation{
+\title{\ProjectTitle}
+\author{\StudentName}
+\affiliation{%
 	\institution{Afghan International Islamic University}
 	\department{Artificial Intelligence Department}
 	\country{Afghanistan}
 }
 
+% Add a period after the section number for the Abstract heading.
+\makeatletter
+\newcommand{\NumberedAbstractHeading}{%
+	\let\SavedSectionNumberFormat\@seccntformat
+	\renewcommand{\@seccntformat}[1]{\csname the##1\endcsname.\quad}%
+	\section{Abstract}%
+	\let\@seccntformat\SavedSectionNumberFormat
+}
+\makeatother
+
 \begin{document}
 	
-	\begin{abstract}
+	\onecolumn
+	\begin{titlepage}
+		\thispagestyle{empty}
+		\centering
+		\vspace*{6mm}
 		
-		This project proposes a personalized product recommendation system using a two-tower deep neural network. The user tower learns user representations from user identifiers, while the product tower learns product representations from product identifiers, categories, brands, and prices. Both towers use embedding and fully connected layers to generate vectors, which are compared using a dot product to estimate user--product preference scores and recommend relevant products. The model will be trained and evaluated on synthetic user--product interactions using a chronological training, validation, and test split. Recommendation quality will be assessed using Recall@10 and NDCG@10 and compared with baseline methods. The study aims to evaluate the approach under simulated preference patterns; further testing on real customer interactions will be required to establish practical effectiveness.
+		\IfFileExists{images/as_copy.png}{%
+			\includegraphics[width=0.25\textwidth]{images/as_copy.png}\par
+			\vspace{6mm}
+		}{}
 		
-	\end{abstract}
+		{\Large\bfseries Afghan International Islamic University\par}
+		{\Large\bfseries Computer Science Faculty\par}
+		{\Large\bfseries Artificial Intelligence Department\par}
+		{\Large\bfseries MSc in Artificial Intelligence\par}
+		{\Large\bfseries Deep Learning (M.AI.0207) Capstone Project\par}
+		
+		\vspace{18mm}
+		
+		{\sffamily\bfseries\fontsize{25}{30}\selectfont
+			\ProjectTitle\par}
+		
+		\vspace{17mm}
+		
+		{\large
+			\renewcommand{\arraystretch}{1.3}
+			\begin{tabular}{@{}ll@{}}
+				\textbf{Submitted by}  & \StudentName \\
+				\textbf{Supervised by} & \SupervisorName \\
+			\end{tabular}\par
+		}
+		
+		\vfill
+		{\large\bfseries Date of Submission: 16 December 2026\par}
+		\vspace*{6mm}
 	
-	\maketitle
+\end{titlepage}
+\twocolumn
+
+% Increase the body font size without affecting the cover page
+\let\OriginalNormalSize\normalsize
+
+\renewcommand{\normalsize}{%
+\OriginalNormalSize
+\fontsize{11}{13}\selectfont
+}
+\normalsize
+
+\NumberedAbstractHeading
+	
+	This study develops and evaluates a two-tower neural network for
+	personalized product recommendation. The user tower learns embeddings from
+	user identifiers, while the product tower uses product identifiers,
+	categories, brands, and prices. The model ranks products by computing the
+	dot product between the user and product embeddings.
+	
+	The dataset contains 100,000 synthetic interactions involving 2,000 users
+	and 1,000 products. Each user's interactions were split chronologically
+	into training, validation, and test sets. Recommendation quality was
+	monitored on the validation set using Hit Rate@3 and Normalized Discounted
+	Cumulative Gain at rank 3 (NDCG@3). The highest validation NDCG@3 was
+	0.00747 at epoch 8, and the highest validation Hit Rate@3 was 1.03\% at
+	epoch 9.
+	
+	The checkpoint from epoch 8 was selected based on validation
+	NDCG@3. The low ranking scores indicate limited top-three recommendation
+	performance under the simulated preferences. Evaluation on real customer
+	interactions is needed to assess practical effectiveness.
 	
 	\section{Introduction}
 	
@@ -74,19 +148,59 @@
 		\label{fig:recommendation}
 	\end{figure}
 	
-	\subsection{The state of deep learning in recommendations}
+	\textbf{Hybrid filtering} combines collaborative filtering and
+	content-based filtering to exploit the advantages of both
+	approaches. By incorporating user interactions and item
+	features, hybrid recommendation systems aim to improve
+	recommendation quality and overcome the limitations of
+	individual filtering techniques.\cite{GidiVido}
 	
-	When looking at the direction of research and current developments taking place in deep learning, its use in powering recommendation engines can be divided into three categories\cite{GidiVido}.
+	\subsection{Research Questions}
 	
-	\begin{itemize}
+	This study aims to investigate the effectiveness of a 
+	context-aware two-tower deep learning architecture for 
+	personalized product recommendation. To achieve this 
+	objective, the following research questions are formulated:
+	
+	\begin{enumerate}[label=\textbf{RQ\arabic*:}]
 		
-		\item Content-based recommendations make full use of the user's interests and description of the product to generate recommended items.
+		\item How effectively can a context-aware two-tower 
+		neural network learn user--product interactions for 
+		personalized product recommendation?
 		
-		\item Collaborative filtering-based recommendations leverage the user's browsing history and preferences without personal information, such as the user's rating of the item, to generate recommended items.
+		\item How do training and validation losses change 
+		during the training of the proposed two-tower architecture?
 		
-		\item Hybrid method recommendations seek to obtain the best recommendation results by combining content and collaborative filtering-based recommendation methods.
+		\item What level of recommendation performance does 
+		the proposed model achieve in terms of Hit Rate@3 
+		and NDCG@3?
 		
-	\end{itemize}
+		\item How does validation-based early stopping support 
+		model selection in the proposed recommendation system?
+		
+	\end{enumerate}
+	
+	\section{Literature Review}
+	
+	He et al.~\cite{ncf} introduced Neural Collaborative Filtering
+	(NCF) to learn user--item interactions from embeddings. Their
+	Neural Matrix Factorization (NeuMF) model combines an element-wise
+	interaction with a multilayer perceptron. This allows the model to
+	learn nonlinear relationships between users and items.
+	
+	Yu et al.~\cite{Yantao2022ann} studied a two-tower model for
+	large-scale recommendation. A two-tower architecture encodes the
+	user and the item separately. The item embeddings can therefore
+	be computed in advance and reused during retrieval. This differs
+	from the multilayer component of NeuMF, which processes the user
+	and item embeddings together when scoring a pair.
+	
+	This project uses a user tower based on user identifiers and a
+	product tower that combines product identifiers with category,
+	brand, and price. It scores user--product pairs using a dot product
+	and evaluates the resulting rankings on chronologically split
+	synthetic interactions. This setup measures performance under
+	simulated user preferences.
 	
 	\section{What is Neural Collaborative Filtering}
 	
@@ -130,7 +244,7 @@
 		
 		\item \textbf{Embedding Layer:} Every user and item is represented as a dense vector (a list of numbers), which captures their characteristics in a lower-dimensional space. These vectors are often referred to as embeddings.
 		
-		\item \textbf{Interaction Layer:} The user and item embeddings are combined. This can be done through simple concatenation, element-wise multiplication or other operations that mix the information from the user and item.
+		\item \textbf{s Layer:} The user and item embeddings are combined. This can be done through simple concatenation, element-wise multiplication or other operations that mix the information from the user and item.
 		
 		\item \textbf{Neural Network (MLP):} The combined user-item data is passed through a neural network (MLP). The neural network consists of multiple layers that allow the model to learn complex, non-linear relationships between the user and item features.
 		
@@ -178,32 +292,23 @@
 	\item \textbf{}Let's assume a user $u$ is represented by a feature vector $x_u$ and an item vector is represented by a feature vector $x_i$.
 	
 	\item \textbf{}The user tower transforms the user feature vector $x_u$ into a user embedding $e_u$, i.e.,
-	
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.1\textwidth]{images/figure_04.png}
-		\label{fig:recommendation}
-	\end{figure}
+	\[
+	e_u = f_{\text{user}}(x_u)
+	\]
 	
 	\item \textbf{}Similarly, the item tower transforms the item feature vector xi into an item embedding ei
-	
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.1\textwidth]{images/figure_02.png}
-		\label{fig:recommendation}
-	\end{figure}
+	\[
+	e_i = f_{\text{item}}(x_i)
+	\]
 	
 	\end{itemize}
 	
 	\item \textbf{Step 2: Computing the Interaction}
 	
 	Once we have the user embedding $e_u$ and the item embedding $e_i$, the next step is to calculate how well they match. The simplest way to do this is by using the dot product:
-	
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.1\textwidth]{images/figure_10.png}
-		\label{fig:recommendation}
-	\end{figure}
+	\[
+	s_{ui} = e_u \cdot e_i
+	\]
 	
 	Here $s_{ui}$ is the similarity score or match score between the user and the item. The dot product captures the interaction between the user and the item embeddings.
 	
@@ -220,12 +325,14 @@
 	\item \textbf{}$\sigma$ is the sigmoid function to convert the score into a probability.
 	
 	\item \textbf{}$D$ is the dataset of user-item interactions.
+	\[
+	L = -\sum_{(u,i)\in D}
+	\left[
+	y_{ui}\log \sigma(s_{ui})
+	+ (1-y_{ui})\log\bigl(1-\sigma(s_{ui})\bigr)
+	\right]
+	\]
 	
-	\begin{figure}[H]
-		\centering
-		\includegraphics[width=0.4\textwidth]{images/figure_06.png}
-		\label{fig:recommendation}
-	\end{figure}
 	
 	\end{itemize}
 	
@@ -233,7 +340,7 @@
 	
 	This helps the model learn the optimal user and item embeddings by minimizing the difference between the predicted and actual interactions.
 	
-	The two-tower architecture has several benefits that make it an excellent choice for neural collaborative filtering:
+	The two-tower has several benefits that make it an excellent choice for neural collaborative filtering:
 	
 	\begin{enumerate}
 		
@@ -277,6 +384,75 @@
 			\bottomrule
 		\end{tabular}
 	\end{table}
+	
+	\vspace{1em}
+	
+	
+	\section{Model Training and Performance Evaluation}
+	
+	The proposed context-aware Two-Tower neural network was trained using the AdamW optimizer and a full-catalog softmax cross-entropy loss function.
+	
+	The training process was designed to minimize the difference between the predicted product relevance scores and the actual next liked product of each user. To evaluate the learning capability and generalization performance of the model, training loss, validation loss, Hit Rate@3, and Normalized Discounted Cumulative Gain (NDCG@3) were recorded during each epoch.
+	
+	\subsection{Training and Validation Loss}
+	
+	The training and validation loss curves illustrate the learning behavior of the proposed model across multiple epochs. Cross-entropy loss measures how effectively the model ranks the actual target product against competing products in the catalog.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{images/TrainingValidationLoss.png}
+		\caption{Training and validation cross-entropy loss across epochs.}
+		\label{fig:recommendation}
+	\end{figure}
+	
+	The training loss decreases from 6.8634 to 6.5887, while the validation loss decreases from 6.8984 to 6.7795 over 11 epochs, indicating improved model learning. The relatively high loss values reflect the large number of candidate products. Since training and validation use different catalog sizes, ranking metrics such as Hit Rate@3 and NDCG@3 provide a more appropriate evaluation of recommendation performance.
+	
+	\subsection{Validation Ranking Metrics}
+	
+	Since the primary objective of the proposed recommendation system is to recommend three relevant products, traditional loss values alone are insufficient to evaluate its effectiveness. Therefore, Hit Rate@3 and NDCG@3 were employed as ranking-based evaluation metrics.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.4\textwidth]{images/ValidationRankingMetric.png}
+		\caption{Validation Hit Rate@3 and NDCG@3 across training epochs.}
+		\label{fig:recommendation}
+	\end{figure}
+	
+	Hit Rate@3 measures the proportion of queries in which the 
+	target product appears among the top three recommendations:
+	
+	\[
+	\text{Hit Rate@3} = \frac{1}{N}\sum_{i=1}^{N}H_i
+	\]
+	
+	where $N$ is the total number of queries and $H_i$ is 1 
+	if the target appears in the top three, and 0 otherwise.
+	
+	NDCG@3 evaluates ranking quality by assigning greater 
+	importance to relevant products at higher positions:
+	
+	\[
+	\text{NDCG@3} = \frac{\text{DCG@3}}{\text{IDCG@3}}
+	\]
+	
+	As shown in the figure, both metrics generally improve 
+	during training, with some fluctuations. The model achieves 
+	its highest NDCG@3 of 0.00747 at epoch 8 and its highest 
+	Hit Rate@3 of 1.03\% at epoch 9.
+	
+	\subsection{Early Stopping and Model Selection}
+	
+	Early stopping with a patience of three epochs was applied using validation NDCG@3. Although training and validation losses continued to decrease, ranking performance did not consistently improve after epoch 8. Therefore, training stopped at epoch 11, and the best model from epoch 8 was restored, ensuring model selection prioritized recommendation ranking quality.
+	
+	\subsection{Discussion of Results}
+	
+	The experimental results demonstrate that the proposed context-aware Two-Tower architecture can learn user–product relationships by combining collaborative filtering information with product content features. However, the relatively low absolute ranking scores indicate that the synthetic dataset contains limited sequential preference patterns.
+	
+	Although the model demonstrates learning capability, further improvements in recommendation accuracy require richer interaction data, including real customer clicks, browsing history, purchase behavior, and session-based interactions.
+	
+	
+	% Increase reference font size
+	\renewcommand{\bibfont}{\fontsize{10}{12}\selectfont}
 	
 	\bibliographystyle{IEEEtran}
 	\bibliography{ref}
