@@ -20,6 +20,8 @@ After training completes, print a recommendation from the comparison checkpoint:
 
 python .\test.py --model context_aware_two_tower --source comparison --user-id 1 --product-id 10 --top-k 3
 
+python -c "from inference import recommend_topk; print(recommend_topk(selected_product_id=10, user_id=1, k=3))"
+
 Optional: save command output in the project folder
 
 Product IDs in the saved catalog range from 0 to 999.

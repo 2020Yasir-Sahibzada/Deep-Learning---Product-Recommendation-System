@@ -1,8 +1,6 @@
 # Product Recommendation Project
 
-This folder contains the model code, comparison script, inference example, and saved recommendation experiment results. The project predicts a user's next liked product from their previous liked product and, for some models, their user ID.
-
-## Work completed
+This project contains the model code, comparison script, inference example, and saved recommendation experiment results. The project predicts a user's next liked product from their previous liked product and, for some models, their user ID.
 
 Four recommendation approaches have been implemented and evaluated:
 
