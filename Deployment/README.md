@@ -53,9 +53,6 @@ The standalone script comparison is a separate run from the notebook exports, so
 From PowerShell:
 
 ```powershell
-cd "D:\Deep Learning Project\Deployment"
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python model_comparison.py
 ```
